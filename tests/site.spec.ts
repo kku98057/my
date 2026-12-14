@@ -172,9 +172,9 @@ test("no horizontal scrolling on compact, tablet and desktop viewports", async (
       [1440, 900],
     ]) {
       await page.setViewportSize({ width, height });
-      const excess = await page.evaluate(
-        () => document.documentElement.scrollWidth - innerWidth,
-      );
+      const excess = await page
+        .locator(".scrollViewport")
+        .evaluate((el) => el.scrollWidth - el.clientWidth);
       expect.soft(excess, path + " " + width).toBeLessThanOrEqual(0);
     }
   }

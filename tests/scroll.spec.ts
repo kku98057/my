@@ -17,10 +17,9 @@ test("scroll choreography, model continuity and overlapping projects", async ({
     const original = (await art.boundingBox())!;
     const canvas = await art.locator("canvas").elementHandle();
     const scroll = async (y: number) => {
-      await page.evaluate(
-        (y) => window.scrollTo({ top: y, behavior: "instant" }),
-        y,
-      );
+      await page
+        .locator(".scrollViewport")
+        .evaluate((el, y) => el.scrollTo({ top: y, behavior: "instant" }), y);
       await page.evaluate(
         () =>
           new Promise<void>((resolve) =>
@@ -30,13 +29,17 @@ test("scroll choreography, model continuity and overlapping projects", async ({
     };
     if (width === 1366) await page.getByLabel("다음 3D 작품").click();
     if (width === 390) await page.getByLabel("이전 3D 작품").click();
-    await scroll(height * 0.65);
+    const travel = await page
+      .locator(".flight")
+      .evaluate((stage) => stage.clientHeight - stage.children[0].clientHeight);
+    expect(travel).toBeGreaterThan(height * 3);
+    await scroll(travel * 0.27);
     await expect(page.locator(".flightType")).toHaveCSS("opacity", "1");
-    await scroll(height * 1.18);
+    await scroll(travel * 0.48);
     expect((await art.boundingBox())!.width).toBeGreaterThan(
       original.width * 2.6,
     );
-    await scroll(height * 2.24);
+    await scroll(travel * 0.92);
     await expect(page.locator(".deviceCopy a")).toBeInViewport();
     await expect(page.locator(".glass strong")).toHaveText(
       width === 1366 ? "Lotus" : width === 390 ? "Medusa" : "Papillon",
@@ -68,7 +71,11 @@ test("scroll choreography, model continuity and overlapping projects", async ({
       .toBeLessThan(3);
     const deckTop = await page
       .locator(".deck")
-      .evaluate((el) => el.getBoundingClientRect().top + scrollY);
+      .evaluate(
+        (el) =>
+          el.getBoundingClientRect().top +
+          el.closest(".scrollViewport")!.scrollTop,
+      );
     const stride = await page
       .locator(".deck .step")
       .evaluateAll(
@@ -76,6 +83,7 @@ test("scroll choreography, model continuity and overlapping projects", async ({
           steps[1].getBoundingClientRect().top -
           steps[0].getBoundingClientRect().top,
       );
+    expect(stride).toBeGreaterThan(height * 0.9);
     const snapshot = async (n: number) => {
       await scroll(deckTop + stride * n);
       return page.locator(".deck .poster").evaluateAll((cards) =>
@@ -107,13 +115,82 @@ test("scroll choreography, model continuity and overlapping projects", async ({
     expect(stacked[3].bottom).toBeLessThan(height);
     expect(
       await page.evaluate(
-        () => document.documentElement.scrollWidth - innerWidth,
+        () => document.documentElement.scrollHeight - innerHeight,
       ),
     ).toBe(0);
     await scroll(0);
   }
   expect(errors).toEqual([]);
 });
+test("wheel input eases on the home page and after navigation", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  for (const path of ["/", "/studio"]) {
+    if (path === "/studio") {
+      await page
+        .getByRole("link", { name: "Studio", exact: true })
+        .first()
+        .click();
+      await page.waitForURL("**/studio");
+    }
+    await expect(page.locator(".scrollViewport")).toHaveClass(/\blenis\b/);
+    await expect
+      .poll(() =>
+        page.locator(".scrollViewport").evaluate((el) => el.scrollTop),
+      )
+      .toBe(0);
+    await page.mouse.wheel(0, 600);
+    await expect(page.locator(".scrollViewport")).toHaveClass(/lenis-smooth/);
+    await expect
+      .poll(() =>
+        page.locator(".scrollViewport").evaluate((el) => el.scrollTop),
+      )
+      .toBe(396);
+    await expect(page.locator(".scrollViewport")).not.toHaveClass(
+      /lenis-smooth/,
+    );
+    expect(
+      await page.evaluate(() => [window.scrollY, document.body.scrollTop]),
+    ).toEqual([0, 0]);
+    await page.mouse.wheel(0, -600);
+    await expect
+      .poll(() =>
+        page.locator(".scrollViewport").evaluate((el) => el.scrollTop),
+      )
+      .toBe(0);
+  }
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.locator(".scrollViewport")).not.toHaveClass(/\blenis\b/);
+});
+
+test("fixed frame restores the inner scroll position after returning from a case study", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/#work");
+  const viewport = page.locator(".scrollViewport");
+  await expect(page.locator(".siteFrame")).toHaveCSS("position", "fixed");
+  await expect(viewport).toHaveCSS("flex-grow", "1");
+  await expect(viewport).toHaveClass(/\blenis\b/);
+  await expect(page.locator("#work h2")).toBeInViewport();
+  const poster = page.locator(".deck .poster").first();
+  await poster.evaluate((el) =>
+    el.scrollIntoView({ behavior: "instant", block: "center" }),
+  );
+  const readTop = () => viewport.evaluate((el) => el.scrollTop);
+  const start = await readTop();
+  expect(start).toBeGreaterThan(2000);
+  await poster.click();
+  await page.waitForURL("**/work/stillform");
+  await expect.poll(readTop).toBe(0);
+  await page.goBack();
+  await expect(page.locator(".art canvas")).toBeVisible();
+  await expect.poll(readTop).toBe(start);
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+});
+
 test("reduced motion skips pinning and scroll-only content", async ({
   page,
 }) => {

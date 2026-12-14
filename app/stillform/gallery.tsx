@@ -88,10 +88,12 @@ export default function Gallery() {
           {images.map(([id, title, alt], i) => (
             <button
               key={id}
-              onClick={() => {
+              onClick={(event) => {
                 setIndex(i);
                 setGrid(false);
-                window.scrollTo(0, 0);
+                event.currentTarget
+                  .closest(".scrollViewport")
+                  ?.scrollTo({ top: 0, behavior: "instant" });
                 requestAnimationFrame(() =>
                   open.current?.focus({ preventScroll: true }),
                 );

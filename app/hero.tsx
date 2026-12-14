@@ -14,7 +14,6 @@ import {
   Play,
 } from "lucide-react";
 import Navigation from "./navigation";
-import Lenis from "lenis";
 import Link from "next/link";
 
 const titles = ["Papillon", "Lotus", "Medusa"];
@@ -36,27 +35,15 @@ export default function Hero() {
   > | null>(null);
   useEffect(() => {
     const stage = flight.current!;
+    const viewport = stage.closest<HTMLElement>(".scrollViewport")!;
     const media = matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
     let distance = 0;
     const phone = device.current!;
-    let smooth: Lenis | undefined;
-    function updateMotion() {
-      smooth?.destroy();
-      smooth =
-        !expanded && !media.matches && matchMedia("(pointer:fine)").matches
-          ? new Lenis({
-              autoRaf: true,
-              lerp: 0.13,
-              stopInertiaOnNavigate: true,
-            })
-          : undefined;
-      measure();
-    }
     function sync() {
       frame = 0;
       const position = distance
-        ? Math.max(0, Math.min(1, window.scrollY / distance))
+        ? Math.max(0, Math.min(1, viewport.scrollTop / distance))
         : 0;
       if (position === progress.current) return;
       progress.current = position;
@@ -108,14 +95,13 @@ export default function Hero() {
     size.observe(phone);
     size.observe(mount.current!);
     size.observe(stage.children[0]);
-    window.addEventListener("scroll", schedule, { passive: true });
-    media.addEventListener("change", updateMotion);
-    updateMotion();
+    viewport.addEventListener("scroll", schedule, { passive: true });
+    media.addEventListener("change", measure);
+    measure();
     return () => {
       size.disconnect();
-      window.removeEventListener("scroll", schedule);
-      media.removeEventListener("change", updateMotion);
-      smooth?.destroy();
+      viewport.removeEventListener("scroll", schedule);
+      media.removeEventListener("change", measure);
       cancelAnimationFrame(frame);
     };
   }, [expanded]);
@@ -247,7 +233,9 @@ export default function Hero() {
               aria-label={expanded ? "작품 확대 닫기" : "작품 확대"}
               aria-pressed={expanded}
               onClick={() => {
-                window.scrollTo({ top: 0, behavior: "instant" });
+                flight.current
+                  ?.closest(".scrollViewport")
+                  ?.scrollTo({ top: 0, behavior: "instant" });
                 setExpanded(!expanded);
               }}
             >

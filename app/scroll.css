@@ -24,7 +24,7 @@
     .flight:not(:has(.expanded))::after {
       content: "";
       display: block;
-      height: 245svh;
+      height: 315svh;
     }
   }
   .flight .hero:not(.expanded) {
@@ -486,6 +486,7 @@
   @supports (animation-timeline: view()) {
     @media (min-height: 560px) {
       .deck {
+        --gap: 15svh;
         --lip: clamp(13px, 2.65svh, 32px);
         --stack: calc(var(--last) * var(--lip));
         --pin: max(12px, (100svh - var(--height) - var(--stack)) * 0.46);
@@ -498,7 +499,7 @@
       }
       .deck::after {
         content: "";
-        height: 18svh;
+        height: 26svh;
       }
       .step {
         /* Equal outer heights keep the release point identical. */

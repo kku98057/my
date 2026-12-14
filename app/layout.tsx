@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import "@fontsource-variable/manrope";
 import "@fontsource-variable/space-grotesk";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+import "lenis/dist/lenis.css";
+import SmoothScroll from "./smooth-scroll";
 import "./globals.css";
 import "./home.css";
 import "./agency.css";
@@ -37,8 +39,10 @@ export const metadata: Metadata = {
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ko" data-scroll-behavior="smooth">
-      <body>{children}</body>
+    <html lang="ko">
+      <body>
+        <SmoothScroll>{children}</SmoothScroll>
+      </body>
     </html>
   );
 }
