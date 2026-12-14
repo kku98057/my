@@ -1,0 +1,563 @@
+/* 작업 소개와 의뢰 준비 */
+.offer {
+  display: grid;
+  grid-template-columns: 1fr 38%;
+  align-items: center;
+  gap: 7vw;
+  padding: 1.5vw 0 4vw 6vw;
+}
+.offer h3,
+.caseDecisions h3,
+.reading h2,
+.reading legend,
+.nextGuide strong {
+  font-size: clamp(23px, 2.15vw, 42px);
+  font-weight: 600;
+  line-height: 1.37;
+  letter-spacing: -0.045em;
+}
+#services .offer p,
+.roadmap p,
+.homeGuides > p,
+.caseDecisions p,
+.reading p,
+.guidePage .wrap > header p {
+  font-size: clamp(17px, 1.36vw, 27px);
+  line-height: 1.72;
+  letter-spacing: -0.024em;
+  color: #c4c2d0;
+  margin: 1em 0 0;
+}
+.offer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55em 1.35em;
+  list-style: none;
+  padding: 0;
+  color: #f6f3ff;
+  margin: 1.55em 0 2em;
+  font-size: clamp(15px, 1.14vw, 23px);
+}
+.offer li:before {
+  content: "+";
+  color: var(--lilac);
+  margin-right: 6px;
+}
+.offerImage {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  row-gap: 12px;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+}
+.offerImage:hover,
+.noteLink:hover,
+.contactGuide:hover span,
+.reading a:hover,
+.nextGuide:hover {
+  color: var(--lilac);
+}
+.offerImage img,
+.reading img,
+.caseNotes img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.roadmap {
+  display: grid;
+  grid-template-columns: 44% 1fr;
+  gap: 5vw;
+  padding: 8vw var(--gutter);
+  background: #e9e8e3;
+  color: #121118;
+  position: relative;
+}
+.roadmap > div {
+  align-self: start;
+}
+.roadmap .sectionLabel {
+  color: #322c41;
+}
+.roadmap .sectionLabel:before {
+  background: #6543dd;
+}
+.roadmap h2 {
+  font-size: clamp(72px, 9vw, 182px);
+  line-height: 0.94;
+  letter-spacing: -0.078em;
+  font-weight: 560;
+  margin-left: -0.05em;
+}
+.roadmap h2 span {
+  color: #7250e8;
+}
+.roadmap p {
+  color: #454350;
+}
+.roadmap > div p {
+  font-size: clamp(20px, 1.85vw, 36px);
+  line-height: 1.4;
+  font-weight: 500;
+}
+.roadmap .outlineLink {
+  border-color: #201a3166;
+}
+.roadmap .outlineLink:hover {
+  background: #191823;
+  color: white;
+}
+.roadmap ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.roadmap li {
+  border-top: 1px solid #2825304a;
+  padding: 2.45vw 0 5vw;
+  position: relative;
+}
+.roadmap li:last-child {
+  padding-bottom: 0;
+}
+.roadmap li > span,
+.caseDecisions span,
+.guideTile > span,
+.caseNotes figcaption,
+.nextGuide span {
+  font: 550 clamp(14px, 1.16vw, 22px) var(--space);
+  letter-spacing: -0.018em;
+}
+.roadmap li > span {
+  color: #5f41bd;
+}
+.roadmap h3 {
+  margin-top: 1.5em;
+  font-weight: 630;
+  font-size: clamp(27px, 2.8vw, 58px);
+  line-height: 1.25;
+  letter-spacing: -0.054em;
+}
+.roadmap + section {
+  border: 0;
+}
+.homeGuides h2 {
+  margin-bottom: 0.3em;
+}
+.homeGuides > p {
+  font-size: clamp(19px, 1.9vw, 35px);
+  line-height: 1.48;
+  letter-spacing: -0.035em;
+}
+.guidesList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5vw 2.6vw;
+  margin-top: 4.5vw;
+}
+.guideTile {
+  display: block;
+}
+.guideTile > div {
+  position: relative;
+  aspect-ratio: 1.73;
+  overflow: hidden;
+  background: #201c27;
+  margin-bottom: 1.45vw;
+}
+.guideTile img {
+  object-fit: cover;
+  transition: transform 0.75s cubic-bezier(0.19, 0.7, 0.26, 1);
+}
+.guideTile:hover img {
+  transform: scale(1.08);
+}
+.guide-motion > div {
+  background: radial-gradient(ellipse at center, #1a4853, #091221);
+}
+.guide-motion img {
+  object-fit: contain;
+  scale: 1.15;
+}
+.guide-identity img {
+  object-position: center 34%;
+}
+.guideTile > span,
+.reading small,
+.noteLink,
+.nextGuide span {
+  color: var(--lilac);
+}
+.guideTile h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.4em;
+  font-size: clamp(23px, 2.1vw, 44px);
+  line-height: 1.34;
+  letter-spacing: -0.048em;
+  font-weight: 560;
+  margin-top: 0.48em;
+}
+.guideTile svg,
+.nextGuide svg {
+  width: 1.15em;
+  height: 1.15em;
+  flex-shrink: 0;
+  stroke-width: 1.55;
+  transition: transform 0.3s;
+}
+.guideTile:hover svg {
+  transform: translate(10%, -10%);
+  color: var(--lilac);
+}
+/* 제작 가이드 */
+.guidePage .wrap {
+  padding-top: 0;
+}
+.guidePage .wrap > header {
+  padding: 6vw 0 7vw;
+  border-bottom: 1px solid var(--line);
+}
+.guidePage header h1 {
+  font-size: clamp(38px, 5.45vw, 124px);
+  letter-spacing: -0.066em;
+  line-height: 1.2;
+  max-width: 13.8em;
+  font-weight: 610;
+  margin-left: -0.02em;
+  text-wrap: balance;
+}
+.guidePage .wrap > header p {
+  max-width: 36em;
+  font-size: clamp(19px, 1.75vw, 34px);
+  line-height: 1.6;
+}
+.reading {
+  display: grid;
+  grid-template-columns: 30% minmax(0, 1fr);
+  gap: 7.4vw;
+  padding: 6vw 0 8vw;
+}
+.reading aside {
+  position: sticky;
+  top: 10vh;
+  align-self: start;
+}
+.reading aside a {
+  display: block;
+  color: #c3c1d1;
+  border-top: 1px solid var(--line);
+  padding: 1.15em 0;
+  line-height: 1.45;
+  font-size: clamp(15px, 1.18vw, 22px);
+}
+.reading section,
+.reading form {
+  scroll-margin-top: 8vh;
+}
+.reading h2 small {
+  display: block;
+  font: 500 0.6em var(--space);
+  margin-bottom: 1em;
+}
+.reading h2 {
+  font-size: clamp(25px, 2.7vw, 55px);
+}
+.reading section {
+  margin-bottom: 5vw;
+}
+.reading section p {
+  font-size: clamp(18px, 1.5vw, 29px);
+  line-height: 1.83;
+  max-width: 38em;
+}
+.reading figure {
+  margin: 2.6vw 0;
+}
+.reading figcaption {
+  margin: 1em 0 0.35em;
+  color: #a7a5b8;
+  line-height: 1.6;
+  font-size: clamp(15px, 1.09vw, 20px);
+}
+.reading form {
+  padding: clamp(24px, 4vw, 82px);
+  background: #211c33;
+  border-radius: 16px;
+}
+.reading fieldset {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.reading legend {
+  padding: 0;
+}
+.reading form p {
+  margin: 0.75em 0 1.5em;
+}
+.reading label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-top: 1px solid #ffffff24;
+  padding: 1.05em 0;
+  cursor: pointer;
+  font-size: clamp(16px, 1.35vw, 25px);
+  line-height: 1.4;
+}
+.reading input {
+  accent-color: var(--lilac);
+  margin: 0;
+  width: 1.2em;
+  height: 1.2em;
+  flex: none;
+}
+.reading label:has(:checked) {
+  color: #c5b6ff;
+}
+.reading form button {
+  margin-top: 1.2em;
+  height: auto;
+  min-height: 50px;
+  padding: 12px 20px;
+  font-size: 16px;
+}
+.nextGuide {
+  display: flex;
+  align-items: center;
+  gap: 4vw;
+  border-top: 1px solid var(--line);
+  padding-top: 4vw;
+}
+.nextGuide svg {
+  margin-left: auto;
+  font-size: 30px;
+}
+.nextGuide span {
+  flex-shrink: 0;
+}
+.noteLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 560;
+  font-size: clamp(16px, 1.27vw, 23px);
+  line-height: 1.55;
+}
+.noteLink:hover {
+  text-decoration: underline;
+}
+.noteLink svg {
+  flex-shrink: 0;
+}
+.contactGuide {
+  display: block;
+  margin: 38px 0 0;
+  line-height: 1.55;
+}
+.contactGuide strong {
+  font-weight: 600;
+  font-size: clamp(18px, 1.48vw, 27px);
+}
+.contactGuide span,
+.brief .contactGuide p {
+  display: block;
+  margin-top: 6px;
+  font-size: clamp(16px, 1.16vw, 22px);
+  color: #c3bdd5;
+  max-width: 25em;
+}
+.contactGuide span {
+  color: #c3afff;
+}
+/* 사례에 쓰인 설정과 설계 근거 */
+.caseNotes {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 7vw 0;
+}
+.caseNotes h2 {
+  font-size: clamp(33px, 4.4vw, 94px);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 1.24;
+}
+.caseNotes figure {
+  padding: 5.6vw 7.6vw 2.4vw;
+  background: var(--surface);
+  margin: 4vw 0;
+}
+.caseNotes img {
+  box-shadow: 0 1vw 4vw #0003;
+}
+.caseNotes figcaption {
+  margin-top: 2.2vw;
+  color: var(--accent);
+}
+.caseDecisions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6vw;
+}
+.caseDecisions span {
+  color: var(--accent);
+}
+.caseDecisions h3 {
+  margin-top: 0.55em;
+}
+.storyText aside .noteLink {
+  margin-top: 8px;
+  color: var(--accent);
+}
+@media (min-width: 741px) and (min-height: 660px) {
+  .roadmap > div {
+    position: sticky;
+    top: 10vh;
+  }
+}
+@media (min-width: 701px) and (max-width: 940px) {
+  .topbar nav {
+    gap: 1.5vw;
+    font-size: 14px;
+  }
+  .topbar .contactLink {
+    padding-inline: 14px;
+    gap: 6px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 800px) {
+  .reading {
+    display: block;
+    padding: 45px 0 60px;
+  }
+  .reading aside {
+    position: static;
+    margin-bottom: 48px;
+  }
+  .reading section {
+    margin-bottom: 44px;
+  }
+  .reading figure {
+    margin: 30px 0;
+  }
+  .guidePage .wrap > header {
+    padding: 46px 0 55px;
+  }
+  .nextGuide {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 15px;
+    padding-top: 32px;
+  }
+  .nextGuide span {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 740px) {
+  .offer,
+  .roadmap,
+  .caseDecisions,
+  .guidesList {
+    grid-template-columns: 1fr;
+  }
+  .offer {
+    padding: 16px 0 38px;
+    gap: 28px;
+  }
+  .roadmap {
+    padding-block: 70px;
+    gap: 45px;
+  }
+  .roadmap li {
+    padding: 26px 0 36px;
+  }
+  .roadmap h3 {
+    margin-top: 0.9em;
+  }
+  .guidesList {
+    gap: 44px;
+    margin-top: 36px;
+  }
+  .guideTile > div {
+    margin-bottom: 18px;
+  }
+  .guideTile h3 {
+    gap: 1em;
+  }
+  .homeGuides > p br {
+    display: none;
+  }
+  .caseNotes {
+    padding: 46px 0;
+  }
+  .caseNotes figure {
+    margin: 30px 0;
+    padding: 4vw;
+  }
+  .caseNotes figcaption {
+    font-size: 13px;
+    line-height: 1.55;
+    margin-top: 15px;
+  }
+  .caseDecisions {
+    gap: 32px;
+  }
+  .caseDecisions h3 {
+    margin-top: 0.3em;
+  }
+  .caseDecisions p {
+    margin-top: 0.65em;
+  }
+  .contactGuide {
+    margin-top: 25px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .roadmap li:before {
+      content: "";
+      display: block;
+      position: absolute;
+      top: -2px;
+      left: 0;
+      height: 3px;
+      width: 100%;
+      background: #7250e8;
+      transform-origin: left;
+      animation: traceLine linear both;
+      animation-timeline: view();
+      animation-range: cover 2% cover 64%;
+    }
+    @keyframes traceLine {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+    .guideTile > div,
+    .caseNotes figure,
+    .reading figure {
+      animation: printPhoto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 76%;
+    }
+    @keyframes printPhoto {
+      from {
+        clip-path: inset(12% 16% 14% 0);
+        scale: 0.95;
+      }
+      to {
+        clip-path: inset(0);
+        scale: 1;
+      }
+    }
+  }
+}

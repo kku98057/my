@@ -1,0 +1,181 @@
+.still {
+  min-height: 100svh;
+  background: #f3f1eb;
+  color: #28251f;
+  padding: 0 3.6vw 3.6vw;
+}
+.still header,
+.still button,
+.galleryNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.still header {
+  height: clamp(90px, 13vh, 160px);
+  border-bottom: 1px solid #a6a29b;
+  margin-bottom: 3vw;
+}
+.still h1 {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font:
+    normal clamp(33px, 4.5vw, 120px)/1 Georgia,
+    serif;
+  letter-spacing: -0.068em;
+}
+.still button {
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 600;
+}
+.still button:hover {
+  opacity: 0.78;
+}
+.still article {
+  display: grid;
+  grid-template-columns: 2.1fr 1fr;
+  gap: 4.3vw;
+}
+.still .print {
+  position: relative;
+  width: 100%;
+  height: clamp(480px, 73svh, 68vw);
+  cursor: zoom-in;
+  overflow: hidden;
+}
+.print img {
+  object-fit: cover;
+  animation: photoIn 0.6s;
+}
+@keyframes photoIn {
+  from {
+    opacity: 0.55;
+    transform: scale(1.04);
+  }
+}
+.print svg {
+  position: absolute;
+  bottom: 22px;
+  right: 22px;
+  color: white;
+}
+.still .caption {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 42px;
+}
+.still .caption > span,
+.galleryNav span {
+  font: 500 14px var(--space);
+  letter-spacing: 0.04em;
+}
+.still h2 {
+  font:
+    normal clamp(56px, 6vw, 136px)/0.96 Georgia,
+    serif;
+  letter-spacing: -0.065em;
+}
+.still h3 {
+  margin: 34px 0 13px;
+  font-weight: 520;
+  font-size: 22px;
+  letter-spacing: -0.04em;
+}
+.still p {
+  color: #5e5a53;
+  max-width: 26em;
+  line-height: 1.75;
+  font-size: clamp(16px, 1.22vw, 25px);
+}
+.galleryNav {
+  border-top: 1px solid;
+  padding-top: 16px;
+}
+.still .galleryNav button {
+  width: 50px;
+  justify-content: center;
+  border-radius: 100%;
+  height: 50px;
+  border: 1px solid;
+}
+.photoIndex {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px 2vw;
+}
+.photoIndex button {
+  flex-direction: column;
+  align-items: flex-start;
+}
+.photoIndex img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.6;
+  object-fit: cover;
+}
+.still dialog {
+  border: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  background: #111;
+  color: white;
+  padding: 0;
+}
+.still dialog img {
+  object-fit: contain;
+  padding: 5vh 4vw 14vh;
+}
+.still dialog > button {
+  position: absolute;
+  top: 2vw;
+  right: 3vw;
+  justify-content: center;
+  width: 44px;
+  background: #1119;
+  border-radius: 50%;
+}
+.still dialog .galleryNav {
+  position: absolute;
+  bottom: 3vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(80vw, 360px);
+  border: 0;
+}
+@media (max-width: 800px) {
+  .still {
+    padding: 0 5vw 30px;
+  }
+  .still article,
+  .photoIndex {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .still .print {
+    height: 43svh;
+  }
+  .still header {
+    margin-bottom: 20px;
+    height: 78px;
+  }
+  .still header a,
+  .still header button {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .still .caption {
+    gap: 20px;
+  }
+  .still h3 {
+    margin: 20px 0 6px;
+    font-size: 19px;
+  }
+  .still h2 {
+    font-size: 13vw;
+  }
+}
