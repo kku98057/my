@@ -147,7 +147,7 @@ test("wheel input eases on the home page and after navigation", async ({
       .poll(() =>
         page.locator(".scrollViewport").evaluate((el) => el.scrollTop),
       )
-      .toBe(396);
+      .toBe(495);
     await expect(page.locator(".scrollViewport")).not.toHaveClass(
       /lenis-smooth/,
     );
@@ -242,7 +242,7 @@ test("mobile swipes scroll the element and stop at both viewport edges", async (
   await swipe(-1);
   expect(await offset()).toBe(0);
   await swipe(1);
-  await expect.poll(offset).toBeGreaterThan(220);
+  await expect.poll(offset).toBeGreaterThanOrEqual(450);
   await expect(scroller).not.toHaveClass(/lenis-smooth/);
   await scroller.evaluate((el) =>
     el.scrollTo({ top: el.scrollHeight, behavior: "instant" }),

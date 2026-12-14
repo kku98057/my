@@ -41,9 +41,10 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
             content: page,
             autoRaf: true,
             smoothWheel: true,
-            wheelMultiplier: 0.66,
+            wheelMultiplier: 0.825,
             lerp: 0.072,
             syncTouch: true,
+            touchMultiplier: 1.25,
             touchInertiaExponent: 1.4,
             overscroll: false,
             // Leave pinch zoom and panning a zoomed document to the browser.
