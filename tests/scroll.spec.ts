@@ -32,14 +32,29 @@ test("scroll choreography, model continuity and overlapping projects", async ({
     const travel = await page
       .locator(".flight")
       .evaluate((stage) => stage.clientHeight - stage.children[0].clientHeight);
-    expect(travel).toBeGreaterThan(height * 3);
-    await scroll(travel * 0.27);
+    const normalTravel = height * 3.15;
+    const butterfly = width === 320;
+    expect(
+      Math.abs(travel - normalTravel * (butterfly ? 1.26 : 1)),
+    ).toBeLessThan(1);
+    await scroll(normalTravel * 0.27);
     await expect(page.locator(".flightType")).toHaveCSS("opacity", "1");
-    await scroll(travel * 0.48);
+    await scroll(normalTravel * 0.48);
     expect((await art.boundingBox())!.width).toBeGreaterThan(
       original.width * 2.6,
     );
+    const landing = () =>
+      page
+        .locator(".flight")
+        .evaluate((el) =>
+          Number(getComputedStyle(el).getPropertyValue("--dock")),
+        );
+    expect(await landing()).toBeLessThan(0.001);
+    // At the original end of the landing only the butterfly should still be turning.
+    await scroll(normalTravel * 0.87);
+    expect(await landing()).toBeCloseTo(butterfly ? 0.648 : 1, 2);
     await scroll(travel * 0.92);
+    expect(await landing()).toBe(1);
     await expect(page.locator(".deviceCopy a")).toBeInViewport();
     await expect(page.locator(".glass strong")).toHaveText(
       width === 1366 ? "Lotus" : width === 390 ? "Medusa" : "Papillon",

@@ -1,7 +1,7 @@
 "use client";
 
 import { basePath } from "./paths";
-import { useEffect, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -18,6 +18,8 @@ import Link from "next/link";
 
 const titles = ["Papillon", "Lotus", "Medusa"];
 const scenes = ["나비", "청록빛 꽃", "해파리"];
+const zoomEnd = 0.48;
+const phoneHold = 0.13;
 
 export default function Hero() {
   const [scene, setScene] = useState(0);
@@ -27,7 +29,9 @@ export default function Hero() {
   const [available, setAvailable] = useState(false);
   const flight = useRef<HTMLDivElement>(null);
   const device = useRef<HTMLDivElement>(null);
-  const progress = useRef(0);
+  // Only Papillon needs a longer turn into the phone. Keep the zoom and hold fixed.
+  const landingSpan = scene === 0 ? 0.65 : 0.39;
+  const travel = zoomEnd + landingSpan + phoneHold;
   const pose = useRef(0);
   const mount = useRef<HTMLDivElement>(null);
   const motion = useRef<ReturnType<
@@ -39,15 +43,16 @@ export default function Hero() {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
     let distance = 0;
+    let previous = -1;
     const phone = device.current!;
     function sync() {
       frame = 0;
       const position = distance
-        ? Math.max(0, Math.min(1, viewport.scrollTop / distance))
+        ? Math.max(0, Math.min(1, viewport.scrollTop / distance)) * travel
         : 0;
-      if (position === progress.current) return;
-      progress.current = position;
-      const p = Math.min(1, position / 0.48);
+      if (position === previous) return;
+      previous = position;
+      const p = Math.min(1, position / zoomEnd);
       // Use a common playhead for the WebGL pose and the typography.
       const ease = (a: number, b: number) => {
         const v = Math.min(1, Math.max(0, (p - a) / (b - a)));
@@ -61,7 +66,7 @@ export default function Hero() {
       );
       stage.style.setProperty("--dive", String(ease(0.55, 1)));
       // The close-up pulls back into the phone without swapping canvases.
-      const dock = Math.min(1, Math.max(0, (position - 0.48) / 0.39));
+      const dock = Math.min(1, Math.max(0, (position - zoomEnd) / landingSpan));
       const land = dock * dock * (3 - 2 * dock);
       stage.style.setProperty("--pull", String(1 - Math.pow(1 - land, 2)));
       stage.style.setProperty("--dock", String(land));
@@ -69,7 +74,7 @@ export default function Hero() {
         "--copy",
         String(Math.min(1, Math.max(0, (land - 0.55) / 0.4))),
       );
-      if (position > 0.7) stage.dataset.chapter = "mobile";
+      if (dock > 0.564) stage.dataset.chapter = "mobile";
       else if (position > 0.45) stage.dataset.chapter = "zoom";
       else stage.dataset.chapter = "opening";
       pose.current = p - land * 0.93;
@@ -104,7 +109,7 @@ export default function Hero() {
       media.removeEventListener("change", measure);
       cancelAnimationFrame(frame);
     };
-  }, [expanded]);
+  }, [expanded, landingSpan, travel]);
   useEffect(() => {
     let disposed = false;
     import("./sculpture")
@@ -140,7 +145,11 @@ export default function Hero() {
     setScene(index);
   }
   return (
-    <div className="flight" ref={flight}>
+    <div
+      className="flight"
+      ref={flight}
+      style={{ "--travel": travel } as CSSProperties}
+    >
       <section
         className={"hero scene" + scene + (expanded ? " expanded" : "")}
         aria-label="플럭스폼 소개"

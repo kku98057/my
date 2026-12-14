@@ -24,7 +24,7 @@
     .flight:not(:has(.expanded))::after {
       content: "";
       display: block;
-      height: 315svh;
+      height: calc(315svh * var(--travel));
     }
   }
   .flight .hero:not(.expanded) {
