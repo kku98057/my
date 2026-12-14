@@ -12,7 +12,9 @@
 }
 html,
 body {
+  height: 100%;
   overflow: hidden;
+  overscroll-behavior-y: none;
 }
 .siteFrame {
   position: fixed;
@@ -24,7 +26,7 @@ body {
   flex: 1;
   min-height: 0;
   overflow: hidden auto;
-  overscroll-behavior-y: contain;
+  overscroll-behavior-y: none;
   scroll-behavior: smooth;
   scrollbar-width: thin;
 }
@@ -38,6 +40,8 @@ body {
   scroll-behavior: auto;
 }
 body {
+  position: fixed;
+  inset: 0;
   margin: 0;
   background: var(--bg);
   color: var(--text);

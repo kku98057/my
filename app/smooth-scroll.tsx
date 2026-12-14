@@ -43,9 +43,17 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
             smoothWheel: true,
             wheelMultiplier: 0.66,
             lerp: 0.072,
-            syncTouch: false,
+            syncTouch: true,
+            touchInertiaExponent: 1.4,
+            overscroll: false,
+            // Leave pinch zoom and panning a zoomed document to the browser.
+            virtualScroll: ({ event }) =>
+              !("touches" in event) ||
+              (event.touches.length < 2 &&
+                (window.visualViewport?.scale ?? 1) <= 1),
             stopInertiaOnNavigate: true,
-            prevent: (node) => node instanceof HTMLTextAreaElement,
+            prevent: (node) =>
+              node.matches("textarea, select, input, dialog[open]"),
           })
         : undefined;
     }

@@ -208,3 +208,61 @@ test("reduced motion skips pinning and scroll-only content", async ({
   );
   expect(Math.abs(gap)).toBeLessThan(1);
 });
+
+test("mobile swipes scroll the element and stop at both viewport edges", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const scroller = page.locator(".scrollViewport");
+  await expect(scroller).toHaveClass(/\blenis\b/);
+  await expect(page.locator("body")).toHaveCSS("position", "fixed");
+  await expect(scroller).toHaveCSS("overscroll-behavior-y", "none");
+  const session = await page.context().newCDPSession(page);
+  await session.send("Emulation.setTouchEmulationEnabled", { enabled: true });
+  async function swipe(direction: number) {
+    const start = 420 + direction * 180;
+    await session.send("Input.dispatchTouchEvent", {
+      type: "touchStart",
+      touchPoints: [{ x: 160, y: start }],
+    });
+    for (let step = 1; step <= 12; step++) {
+      await session.send("Input.dispatchTouchEvent", {
+        type: "touchMove",
+        touchPoints: [{ x: 160, y: start - direction * step * 30 }],
+      });
+    }
+    await session.send("Input.dispatchTouchEvent", {
+      type: "touchEnd",
+      touchPoints: [],
+    });
+  }
+  const offset = () => scroller.evaluate((el) => el.scrollTop);
+  await swipe(-1);
+  expect(await offset()).toBe(0);
+  await swipe(1);
+  await expect.poll(offset).toBeGreaterThan(220);
+  await expect(scroller).not.toHaveClass(/lenis-smooth/);
+  await scroller.evaluate((el) =>
+    el.scrollTo({ top: el.scrollHeight, behavior: "instant" }),
+  );
+  await expect
+    .poll(() =>
+      scroller.evaluate(
+        (el) => el.scrollHeight - el.clientHeight - el.scrollTop,
+      ),
+    )
+    .toBeLessThan(1);
+  await swipe(1);
+  expect(
+    await page.evaluate(() => [
+      scrollY,
+      document.body.scrollTop,
+      document.documentElement.scrollTop,
+    ]),
+  ).toEqual([0, 0, 0]);
+  expect(await scroller.evaluate((el) => el.getBoundingClientRect().top)).toBe(
+    0,
+  );
+});
