@@ -9,6 +9,8 @@ import "./home.css";
 import "./agency.css";
 import "./scroll.css";
 import "./editorial.css";
+import "./journey.css";
+import { JourneyProvider } from "./journey";
 
 export const metadata: Metadata = {
   title: {
@@ -41,7 +43,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ko">
       <body>
-        <SmoothScroll>{children}</SmoothScroll>
+        <JourneyProvider>
+          <SmoothScroll>{children}</SmoothScroll>
+        </JourneyProvider>
       </body>
     </html>
   );

@@ -1,3 +1,4 @@
+import { applications } from "./needs";
 import { basePath } from "./paths";
 import Tilt from "./tilt";
 
@@ -44,7 +45,7 @@ export function Projects({ items }: { items: Project[] }) {
             <h3>{p.name}</h3>
             <ArrowUpRight />
           </div>
-          <p>{p.headline}</p>
+          <p>{applications[p.slug].goal}</p>
           <small>{p.roles}</small>
         </Link>
       ))}

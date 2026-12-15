@@ -1,6 +1,8 @@
+import { Inquiry } from "../journey";
+import { Estimate } from "../planner";
 import Link from "next/link";
 import { ArrowUpRight, Plus } from "lucide-react";
-import { projects, disciplines, inquiryLink } from "../portfolio";
+import { projects, disciplines } from "../portfolio";
 import { Artwork } from "../projects";
 import { guides } from "../guides/guides";
 import Navigation from "../navigation";
@@ -49,9 +51,9 @@ export default function Services() {
                   {guide.label} 준비 가이드 <ArrowUpRight size={18} />
                 </Link>
                 <br />
-                <Link className="outlineLink" href={inquiryLink(d.id)}>
+                <Inquiry className="outlineLink" service={d.id}>
                   {d.korean} 문의 <ArrowUpRight size={18} />
-                </Link>
+                </Inquiry>
               </div>
               <Link className={"project " + p.slug} href={"/work/" + p.slug}>
                 <Artwork item={p} />
@@ -68,6 +70,7 @@ export default function Services() {
           협업 과정 보기 <ArrowUpRight size={18} />
         </Link>
       </section>
+      <Estimate />
       <section className="block questions" id="faq">
         <div className="sectionLabel">FAQ</div>
         <h2>문의 전 자주 묻는 질문</h2>

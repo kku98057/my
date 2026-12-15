@@ -95,7 +95,7 @@ export default async function GuidePage(props: Props) {
                   여러 항목을 고를 수 있어요. 선택한 내용은 다음 화면에서 수정할
                   수 있습니다.
                   {basePath
-                    ? " 완성한 문의서는 파일로 저장할 수 있습니다."
+                    ? " 테스트 화면에서는 전송 없이 문의 과정을 확인할 수 있습니다."
                     : " 문의 보내기를 눌러야 접수됩니다."}
                 </p>
                 {item.checklist.map((task, i) => (

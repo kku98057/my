@@ -27,6 +27,8 @@ test("guide checklist creates an editable brief for each service", async ({
     for (const index of [1, 3])
       expect(text).not.toContain(guide.checklist[index]);
     await message.fill("문의서 직접 수정");
+    await page.getByRole("button", { name: "다음" }).click();
+    await page.getByRole("button", { name: "다음" }).click();
     await expect(page.getByRole("checkbox")).not.toBeChecked();
     await page.goto("/guides");
   }
@@ -48,7 +50,7 @@ test("service examples, expanded notes and frequently asked questions", async ({
     ).toHaveAttribute("href", "/work/" + service.example);
   }
   await page.locator(".questions .outlineLink").click();
-  await expect(page.locator("#faq details")).toHaveCount(10);
+  await expect(page.locator("#faq details")).toHaveCount(11);
   for (const slug of [
     "stillform",
     "phase",

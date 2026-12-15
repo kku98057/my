@@ -156,8 +156,3 @@ export const projects = [
   },
 ];
 export type Project = (typeof projects)[number];
-export function inquiryLink(area: string, project?: string) {
-  const q = new URLSearchParams({ service: area });
-  if (project) q.set("project", project);
-  return "/contact?" + q;
-}

@@ -1,3 +1,4 @@
+import { Inquiry } from "./journey";
 import Link from "next/link";
 import { ArrowUpRight, ArrowLeft } from "lucide-react";
 
@@ -13,9 +14,9 @@ export function Brand() {
 }
 export function Contact() {
   return (
-    <Link className="contactLink" href="/contact">
+    <Inquiry className="contactLink">
       프로젝트 문의 <ArrowUpRight size={19} />
-    </Link>
+    </Inquiry>
   );
 }
 export function Back() {

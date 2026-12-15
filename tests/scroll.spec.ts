@@ -55,7 +55,7 @@ test("scroll choreography, model continuity and overlapping projects", async ({
     expect(await landing()).toBeCloseTo(butterfly ? 0.648 : 1, 2);
     await scroll(travel * 0.92);
     expect(await landing()).toBe(1);
-    await expect(page.locator(".deviceCopy a")).toBeInViewport();
+    await expect(page.locator(".deviceCopy .deviceJump")).toBeInViewport();
     await expect(page.locator(".glass strong")).toHaveText(
       width === 1366 ? "Lotus" : width === 390 ? "Medusa" : "Papillon",
     );
@@ -75,15 +75,25 @@ test("scroll choreography, model continuity and overlapping projects", async ({
     await scroll(0);
     await expect(page.locator(".intro")).toHaveCSS("opacity", "1");
     await expect(page.locator(".controls")).toBeVisible();
-    await page.locator(".scroll").click();
-    await expect(page.locator("#work h2")).toBeInViewport();
+    await page.locator(".goalJump").click();
+    await expect(page.locator("#start h2")).toBeInViewport();
     await expect
       .poll(() =>
         page
-          .locator("#work")
+          .locator("#start")
           .evaluate((el) => Math.abs(el.getBoundingClientRect().top)),
       )
       .toBeLessThan(3);
+    await scroll(
+      await page
+        .locator("#work")
+        .evaluate(
+          (el) =>
+            el.getBoundingClientRect().top +
+            el.closest(".scrollViewport")!.scrollTop,
+        ),
+    );
+    await expect(page.locator("#work h2")).toBeInViewport();
     const deckTop = await page
       .locator(".deck")
       .evaluate(
@@ -218,7 +228,7 @@ test("reduced motion skips pinning and scroll-only content", async ({
   );
   const gap = await page.evaluate(
     () =>
-      document.querySelector("#work")!.getBoundingClientRect().top -
+      document.querySelector("#start")!.getBoundingClientRect().top -
       document.querySelector(".hero")!.getBoundingClientRect().bottom,
   );
   expect(Math.abs(gap)).toBeLessThan(1);

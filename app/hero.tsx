@@ -186,6 +186,9 @@ export default function Hero() {
               <br />
               작은 세계
             </h2>
+            <a href="#start" className="deviceJump">
+              프로젝트 방향 찾기 <ArrowDown size={17} />
+            </a>
             <Link href="/work/fluxform">
               3D 제작 과정 보기 <ArrowUpRight size={19} />
             </Link>
@@ -204,7 +207,7 @@ export default function Hero() {
         <div className="intro">
           <div className="eyebrow">
             <i />
-            Creative Digital Agency
+            Web · Branding · Interactive
           </div>
           <h1 lang="en">
             <b>Digital</b>{" "}
@@ -213,9 +216,9 @@ export default function Hero() {
             </b>
           </h1>
           <p>
-            브랜드 디자인부터 웹 개발, 3D까지
+            브랜드를 처음 만나는 순간부터
             <br />
-            화면에서 직접 경험할 수 있게 만듭니다.
+            문의로 이어지는 웹사이트를 만듭니다.
           </p>
         </div>
         <div className="heroBase">
@@ -228,12 +231,20 @@ export default function Hero() {
                 : "정지 이미지로 감상 중"}
             </div>
           ) : (
-            <a href="#work" className="scroll">
-              <span>
-                <ArrowDown size={18} />
-              </span>
-              프로젝트 둘러보기
-            </a>
+            <div className="entryLinks">
+              <a href="#start" className="goalJump">
+                <span>
+                  <span className="goalPrefix">내게 맞는 </span>작업 찾기
+                </span>{" "}
+                <ArrowDown size={17} />
+              </a>
+              <a href="#work" className="scroll" aria-label="프로젝트 둘러보기">
+                <span>
+                  <ArrowDown size={18} />
+                </span>
+                포트폴리오 보기
+              </a>
+            </div>
           )}
           <div className="controls">
             <button

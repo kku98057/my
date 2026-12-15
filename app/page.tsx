@@ -1,3 +1,5 @@
+import { Match, Estimate } from "./planner";
+import { applications } from "./needs";
 import { basePath } from "./paths";
 import Link from "next/link";
 import { ArrowUpRight, ArrowRight, Plus } from "lucide-react";
@@ -15,8 +17,9 @@ export default function Home() {
   return (
     <main id="top" className="home">
       <Hero />
+      <Match />
       <section className="block" id="work">
-        <div className="sectionLabel">Portfolio</div>
+        <div className="sectionLabel">Portfolio　/　자체 제작 프로젝트</div>
         <h2>
           Selected Work<sup>04</sup>
         </h2>
@@ -48,10 +51,10 @@ export default function Home() {
                   </div>
                   <div>
                     <h3>{item.name}</h3>
-                    <p>{item.headline}</p>
+                    <p>{applications[item.slug].goal}</p>
                   </div>
                   <div className="readCase">
-                    프로젝트 보기 <ArrowUpRight strokeWidth={1.5} />
+                    해결 과정 보기 <ArrowUpRight strokeWidth={1.5} />
                   </div>
                 </div>
               </Link>
@@ -66,16 +69,16 @@ export default function Home() {
       </section>
       <section className="block studio" id="studio">
         <div className="signature">
-          <div className="sectionLabel">Studio</div>
+          <div className="sectionLabel">Why Fluxform</div>
           <svg viewBox="0 0 41 30" fill="currentColor" aria-hidden="true">
             <path d="M0 29 16.2 1H41l-4.6 8H21L9.5 29z" />
             <path d="M13.1 29 23 12h11.7l-4.6 8h-3L22 29z" />
           </svg>
         </div>
         <div>
-          <h2>Fluxform</h2>
+          <h2>함께 만드는 방식</h2>
           <p>
-            {"플럭스폼은 브랜드가 고객과 만나는 웹사이트와 인터랙티브 콘텐츠를 만듭니다. 기획부터 디자인, 개발과 공개까지 한 팀에서 진행합니다."
+            {"고객이 무엇을 보고 어디서 망설이는지부터 살핍니다. 기획자와 디자이너, 개발자가 함께 첫 화면부터 문의 완료까지 직접 눌러 볼 수 있게 만듭니다."
               .split(" ")
               .map((word, i) => (
                 <span key={i} style={{ "--i": i } as CSSProperties}>
@@ -84,9 +87,9 @@ export default function Home() {
               ))}
           </p>
           <p>
-            사진 한 장을 오래 바라보는 전시와 박자에 맞춰 버튼을 누르는 악기에는
-            서로 다른 속도가 필요합니다. 프로젝트마다 가장 중요한 장면을 먼저
-            만들어 동작과 디자인을 함께 검토합니다.
+            초기 시안은 휴대폰으로 확인하고, 개발 중에는 실제 문구와 사진으로
+            검수합니다. 공개할 때는 콘텐츠를 바꾸는 방법과 운영에 필요한 파일을
+            함께 전달합니다.
           </p>
           <Link href="/studio" className="outlineLink">
             스튜디오와 협업 과정 <ArrowUpRight size={18} />
@@ -95,7 +98,7 @@ export default function Home() {
       </section>
       <section className="block" id="services">
         <div className="sectionLabel">Services</div>
-        <h2>What we do</h2>
+        <h2>어디까지 맡길 수 있나요?</h2>
         {disciplines.map((d, i) => {
           const item = projects.find((p) => p.slug === d.example)!;
           return (
@@ -134,6 +137,7 @@ export default function Home() {
           );
         })}
       </section>
+      <Estimate />
       <section className="roadmap">
         <div>
           <div className="sectionLabel">Process</div>
@@ -143,7 +147,7 @@ export default function Home() {
             work<span>.</span>
           </h2>
           <p>
-            첫 미팅부터 공개까지,
+            상담과 견적 협의부터 공개까지,
             <br />
             함께 결정할 네 가지가 있습니다.
           </p>
@@ -155,8 +159,8 @@ export default function Home() {
           {[
             [
               "어떤 행동을 이끌어낼까요?",
-              "브랜드를 처음 접한 사람이 제품을 비교할지, 상담을 신청할지 정합니다. 그 행동까지 걸리는 과정을 그려 보고 이번에 만들 화면을 추립니다.",
-              "목표와 우선순위",
+              "브랜드를 처음 접한 사람이 제품을 비교할지, 상담을 신청할지 정합니다. 필요한 화면을 추리고 비용과 일정을 합의한 뒤 계약합니다.",
+              "상담 · 견적 · 계약",
             ],
             [
               "어떤 장면이 가장 중요할까요?",
@@ -195,18 +199,22 @@ export default function Home() {
       </section>
       <section className="block questions">
         <div className="sectionLabel">FAQ</div>
-        <h2>첫 미팅 전에</h2>
-        {[questions[0], questions[1], questions[4], questions[3]].map(
-          ([q, a]) => (
-            <details key={q}>
-              <summary>
-                {q}
-                <Plus />
-              </summary>
-              <p>{a}</p>
-            </details>
-          ),
-        )}
+        <h2>문의 전 궁금한 점</h2>
+        {[
+          questions[4],
+          questions[1],
+          questions[8],
+          questions[3],
+          questions[10],
+        ].map(([q, a]) => (
+          <details key={q}>
+            <summary>
+              {q}
+              <Plus />
+            </summary>
+            <p>{a}</p>
+          </details>
+        ))}
         <Link href="/services#faq" className="outlineLink">
           질문 {questions.length}개 모두 보기 <ArrowUpRight size={18} />
         </Link>

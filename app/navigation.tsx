@@ -50,6 +50,9 @@ export default function Navigation() {
             </Link>
           );
         })}
+        <Link href="/#estimate" className="navEstimate">
+          견적 보기
+        </Link>
       </nav>
       <Contact />
     </header>

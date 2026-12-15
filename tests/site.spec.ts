@@ -103,9 +103,11 @@ test("submission, storage, validation and throttling in isolated database", asyn
     message: "테스트 프로젝트",
     consent: "on",
   };
+  await page.getByLabel("프로젝트 내용").fill(data.message);
+  await page.getByRole("button", { name: "다음" }).click();
+  await page.getByRole("button", { name: "다음" }).click();
   await page.getByLabel("이름 또는 회사명").fill(data.name);
   await page.getByLabel("회신 이메일").fill(email);
-  await page.getByLabel("프로젝트 내용").fill(data.message);
   await page.getByRole("checkbox").check();
   await page.getByRole("button", { name: "문의 보내기" }).click();
   await expect(page.getByText("문의가 접수되었습니다.")).toBeVisible();
@@ -228,13 +230,15 @@ test("category, case study, related service and inquiry context", async ({
   await expect(page.getByLabel("참고 프로젝트")).toHaveValue("Phase 16");
   await expect(page.getByLabel("관심 서비스")).toHaveValue("인터랙티브 콘텐츠");
   const email = Date.now() + "-phase@example.org";
-  await page.getByLabel("이름 또는 회사명").fill("상담 테스트");
-  await page.getByLabel("회신 이메일").fill(email);
-  await page.getByLabel("희망 일정").fill("내년 봄");
-  await page.getByLabel("예산 범위").fill("협의 희망");
   await page
     .getByLabel("프로젝트 내용")
     .fill("인터랙티브 음향 전시를 의뢰합니다.");
+  await page.getByRole("button", { name: "다음" }).click();
+  await page.getByLabel("희망 일정").fill("내년 봄");
+  await page.getByLabel("예산 범위").fill("협의 희망");
+  await page.getByRole("button", { name: "다음" }).click();
+  await page.getByLabel("이름 또는 회사명").fill("상담 테스트");
+  await page.getByLabel("회신 이메일").fill(email);
   await page.getByRole("checkbox").check();
   await page.getByRole("button", { name: "문의 보내기" }).click();
   await expect(page.getByText("문의가 접수되었습니다.")).toBeVisible();

@@ -27,10 +27,10 @@
   grid-template-columns: 1fr 1fr;
   gap: 5vw;
   max-width: 1480px;
-  margin: 6vw auto 0;
+  margin: 4vw auto 0;
 }
 .brief h1 {
-  font-size: min(12vw, 206px);
+  font-size: min(10vw, 170px);
   font-weight: 540;
   line-height: 0.89;
   letter-spacing: -0.068em;
@@ -118,18 +118,20 @@
   font-size: 16px;
 }
 .brief h2 {
-  font-size: clamp(28px, 3.4vw, 55px);
+  font-size: clamp(25px, 2.5vw, 42px);
   letter-spacing: -0.055em;
-  margin-top: 20px;
+  margin: 26px 0 32px;
+  line-height: 1.22;
+  outline: none;
 }
 @media (max-width: 740px) {
   .brief {
-    grid-template-columns: 1fr;
-    gap: 48px;
-    margin-top: 65px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    margin-top: 40px;
   }
   .brief h1 {
-    font-size: 18vw;
+    font-size: 16vw;
   }
 
   .brief p {
@@ -140,23 +142,121 @@
   }
 }
 
-.constraints {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 22px;
-}
-.constraints input,
-.brief form {
+.briefSteps,
+.brief fieldset {
   min-width: 0;
+  border: none;
+  padding: 0;
+  scroll-margin-top: 40px;
+}
+.brief form[hidden],
+.brief [hidden] {
+  display: none;
+}
+.brief .stepNote {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--lilac);
+  margin: 0 0 24px;
+  overflow-wrap: anywhere;
+}
+.stepActions {
+  display: flex;
+  gap: 12px;
+}
+.brief .previous {
+  width: auto;
+  white-space: nowrap;
+  background: transparent;
+  color: white;
+  border: 1px solid #ffffff50;
+}
+.brief .previous:hover {
+  background: #ffffff20;
+}
+.brief button {
+  cursor: pointer;
+  transition: background 0.25s;
+}
+.brief button:disabled {
+  opacity: 0.5;
 }
 .brief input::placeholder,
 .brief textarea::placeholder {
   color: #a29fa8;
   font-size: 16px;
 }
-@media (max-width: 970px) {
-  .constraints {
-    grid-template-columns: 1fr;
-    gap: 0;
+.brief input[readonly] {
+  color: var(--lilac);
+}
+.brief input:focus,
+.brief select:focus,
+.brief textarea:focus {
+  outline: 0;
+  border-color: var(--lilac);
+}
+.stepMeter {
+  display: flex;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+}
+.stepMeter li {
+  flex: 1;
+  padding: 12px 0;
+  border-top: 2px solid #ffffff30;
+  color: #a29fa8;
+  font-size: clamp(12px, 1.1vw, 16px);
+}
+.stepMeter li.reached {
+  border-color: var(--lilac);
+  color: var(--lilac);
+}
+.brief section details {
+  margin-top: 32px;
+}
+.brief section summary {
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+.brief section a {
+  font-size: 16px;
+  background: none;
+  padding: 0;
+  color: white;
+}
+@media (max-width: 740px) {
+  .brief h1 br {
+    display: none;
+  }
+  .brief h1 br + span {
+    margin: 0;
+  }
+  .brief h1 {
+    word-spacing: 0.08em;
+  }
+  .brief .outlineLink {
+    display: none;
+  }
+  .brief .contactGuide {
+    margin: 18px 0 0;
+  }
+  .brief .stepActions button {
+    padding: 15px 17px;
+    font-size: 16px;
+  }
+  .brief h2 {
+    margin: 16px 0 22px;
+  }
+  .brief label {
+    margin-bottom: 16px;
+  }
+  .briefSteps {
+    scroll-margin-top: 22px;
+  }
+  .brief input:not([type="checkbox"]),
+  .brief select,
+  .brief textarea {
+    font-size: 16px;
   }
 }

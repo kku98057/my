@@ -1,3 +1,6 @@
+import { Inquiry } from "../../journey";
+import { CaseFit } from "../../planner";
+import { applications } from "../../needs";
 import { basePath } from "../../paths";
 import Image from "next/image";
 import Link from "next/link";
@@ -5,7 +8,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, ArrowRight } from "lucide-react";
 import { type CSSProperties } from "react";
 import Navigation from "../../navigation";
-import { projects, disciplines, inquiryLink } from "../../portfolio";
+import { projects, disciplines } from "../../portfolio";
 import { Artwork } from "../../projects";
 import End from "../../end";
 import { details } from "../details";
@@ -32,7 +35,6 @@ export default async function Story(props: Props) {
   const next = projects[(projects.indexOf(item) + 1) % projects.length];
   const live = item.slug === "fluxform" ? "/" : "/" + item.slug;
   const imageName = item.slug === "fluxform" ? "motion" : item.slug;
-  const contact = inquiryLink(item.areas[0], item.slug);
   return (
     <main
       id="top"
@@ -76,7 +78,7 @@ export default async function Story(props: Props) {
         </div>
         <div className="storyText">
           <aside>
-            <span>Fluxform Original</span>
+            <span>Fluxform Original · 자체 제작</span>
             <strong>{item.type}</strong>
             <span>Scope</span>
             <strong>{item.roles}</strong>
@@ -84,10 +86,12 @@ export default async function Story(props: Props) {
             <strong>{item.detail}</strong>
           </aside>
           <article>
-            <h2>기획 배경</h2>
+            <h2>{applications[item.slug].goal}</h2>
             <p>{item.brief}</p>
             <h2>{item.choice}</h2>
             <p>{item.design}</p>
+            <h2>구현 결과</h2>
+            <p>{applications[item.slug].result}</p>
           </article>
         </div>
         <section className="caseNotes">
@@ -129,6 +133,7 @@ export default async function Story(props: Props) {
             </Link>
           </article>
         </div>
+        <CaseFit slug={item.slug} />
         <div className="related">
           <span>관련 서비스</span>
           {item.areas.map((id) => (
@@ -137,9 +142,9 @@ export default async function Story(props: Props) {
               <ArrowRight size={17} />
             </Link>
           ))}
-          <Link href={contact}>
+          <Inquiry>
             이런 프로젝트 문의하기 <ArrowUpRight size={18} />
-          </Link>
+          </Inquiry>
         </div>
         <Link
           href={"/work/" + next.slug}
@@ -154,7 +159,7 @@ export default async function Story(props: Props) {
           <Artwork item={next} />
         </Link>
       </div>
-      <End href={contact} />
+      <End />
     </main>
   );
 }

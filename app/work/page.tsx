@@ -15,6 +15,9 @@ export default function Work() {
         <h1>
           All Work<span>.</span>
         </h1>
+        <p className="lead">
+          직접 만든 다섯 가지 작업에서 내 프로젝트의 단서를 찾아보세요.
+        </p>
         <Filter />
       </section>
       <End />

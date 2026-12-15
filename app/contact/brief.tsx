@@ -6,6 +6,7 @@ import { ArrowLeft } from "lucide-react";
 import { Brand } from "../common";
 import { disciplines, projects } from "../portfolio";
 import { services } from "./services";
+import { findNeed, estimate } from "../needs";
 import Form from "./form";
 import { guides } from "../guides/guides";
 export default function Brief() {
@@ -14,6 +15,18 @@ export default function Brief() {
   const tasks = query.getAll("task");
   const selected =
     guide?.checklist.filter((_, i) => tasks.includes(String(i))) ?? [];
+  const need = findNeed(query.get("goal") ?? undefined);
+  const quote =
+    need && query.get("estimate") === "1"
+      ? estimate(
+          need,
+          query
+            .getAll("extra")
+            .filter((v) => /^\d+$/.test(v))
+            .map(Number),
+        )
+      : null;
+  const example = projects.find((p) => p.slug === query.get("project"))?.name;
   const draft = guide
     ? [
         guide.label + " 프로젝트를 준비하고 있습니다.",
@@ -21,14 +34,26 @@ export default function Brief() {
           ? "논의하고 싶은 범위\n" + selected.map((s) => "• " + s).join("\n")
           : "구체적인 제작 범위부터 함께 정하고 싶습니다.",
       ].join("\n\n")
-    : "";
+    : [
+        need?.brief,
+        example && example + " 프로젝트를 참고하고 싶습니다.",
+        quote && need && "기본 범위 · " + need.scope,
+        quote?.items.length && "추가 작업 · " + quote.items.join(", "),
+        quote &&
+          "예상 제작비와 기간 (테스트) · " +
+            quote.amount +
+            " / " +
+            quote.duration,
+      ]
+        .filter(Boolean)
+        .join("\n");
   const service =
     services[
       disciplines.findIndex(
-        (d) => d.id === (guide?.service ?? query.get("service")),
+        (d) =>
+          d.id === (guide?.service ?? need?.service ?? query.get("service")),
       )
     ] ?? services[0];
-  const example = projects.find((p) => p.slug === query.get("project"))?.name;
   return (
     <main className="inquiry">
       <header>
@@ -41,15 +66,15 @@ export default function Brief() {
       <div className="brief">
         <div>
           <h1>
-            Let’s
-            <br />
+            Let’s <br />
             talk<span>.</span>
           </h1>
           <p>
             {isPages ? (
               <>
-                프로젝트 내용을 정리해 문의서로 저장하세요.
-                <br />이 페이지에서는 온라인 접수를 받지 않습니다.
+                테스트용 문의 화면입니다.
+                <br />
+                작성한 내용은 전송되지 않습니다.
               </>
             ) : (
               <>
@@ -59,7 +84,16 @@ export default function Brief() {
               </>
             )}
           </p>
-          {guide ? (
+          {need ? (
+            <div className="contactGuide">
+              <strong>{need.label}</strong>
+              <p>
+                {quote
+                  ? quote.amount + " · " + quote.duration + " (테스트 견적)"
+                  : need.direction}
+              </p>
+            </div>
+          ) : guide ? (
             <div className="contactGuide">
               <strong>{guide.label} 가이드에서 만든 초안</strong>
               <p>

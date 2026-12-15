@@ -5,7 +5,7 @@ import Brief from "./brief";
 import "./contact.css";
 
 export const metadata = {
-  title: isPages ? "프로젝트 문의서 작성" : "프로젝트 문의",
+  title: isPages ? "프로젝트 문의 체험" : "프로젝트 문의",
   description: "필요한 서비스와 프로젝트 일정을 정리하고 문의서를 작성하세요.",
 };
 
