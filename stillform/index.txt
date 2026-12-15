@@ -1,31 +1,35 @@
 1:"$Sreact.fragment"
-2:"static/chunks/app/layout-60f9daf9077e618c.js"
-3:I[6028,["177","$2"],"default"]
-4:I[2975,[],""]
-5:I[8931,[],""]
-6:"static/chunks/339-49bcd59a471a6c9a.js"
-7:"static/chunks/131-46de8d65252d0ea8.js"
-8:"static/chunks/app/page-636e42e2c92b318e.js"
-9:I[7622,["339","$6","131","$7","974","$8"],""]
-d:"static/chunks/app/stillform/page-c3963bb3471337de.js"
-e:I[3733,["339","$6","131","$7","305","$d"],"default"]
-f:I[3126,[],"OutletBoundary"]
-10:"$Sreact.suspense"
-12:"ViewportBoundary"
-13:I[3126,[],"$12"]
-15:"MetadataBoundary"
-16:I[3126,[],"$15"]
-18:I[2997,[],"default",1]
+2:"static/chunks/267-256c79bbcd3ab512.js"
+3:"static/chunks/539-cafbfc3307abff31.js"
+4:"static/chunks/646-8f1607a787585420.js"
+5:"static/chunks/738-2c7d1d86cdeb0754.js"
+6:"static/chunks/app/page-f3a1ae966b4fc918.js"
+7:I[5646,["267","$2","539","$3","646","$4","738","$5","974","$6"],"JourneyProvider"]
+8:"static/chunks/385-b2620cb4f83af271.js"
+9:"static/chunks/app/layout-fa97ba16448ae799.js"
+a:I[2242,["267","$2","385","$8","646","$4","177","$9"],"default"]
+b:I[2975,[],""]
+c:I[8931,[],""]
+d:I[7622,["267","$2","539","$3","646","$4","738","$5","974","$6"],""]
+11:"static/chunks/app/stillform/page-752bc5c19eb76b1e.js"
+12:I[3733,["267","$2","539","$3","646","$4","305","$11"],"default"]
+13:I[3126,[],"OutletBoundary"]
+14:"$Sreact.suspense"
+16:"ViewportBoundary"
+17:I[3126,[],"$16"]
+19:"MetadataBoundary"
+1a:I[3126,[],"$19"]
+1c:I[2997,[],"default",1]
 :HL["/my/_next/static/css/6c92d7d585d09720.css","style"]
 :HL["/my/_next/static/css/b36e84e2eb964cf9.css","style"]
-:HL["/my/_next/static/css/72274bbbbed1656d.css","style"]
+:HL["/my/_next/static/css/a1857e5cb6f7f549.css","style"]
 :HL["/my/_next/static/css/7ab91de0bee84c7f.css","style"]
-b:X
-c:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","$Le",null,{}],[["$","link","0",{"rel":"stylesheet","href":"/my/_next/static/css/7ab91de0bee84c7f.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","$Lf",null,{"children":["$","$10",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
-a:[["children",{"s":"stillform","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$b"},"c":"$Qc"}]]
-0:{"P":null,"c":["","stillform",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/my/_next/static/css/6c92d7d585d09720.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/my/_next/static/css/b36e84e2eb964cf9.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","2",{"rel":"stylesheet","href":"/my/_next/static/css/72274bbbbed1656d.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"ko","children":["$","body",null,{"children":["$","$L3",null,{"children":["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","main",null,{"className":"lost","children":[["$","$L9",null,{"className":"brand","href":"/","aria-label":"Fluxform 홈","children":[["$","svg",null,{"viewBox":"0 0 41 30","fill":"currentColor","aria-hidden":"true","children":["$","path",null,{"d":"M0 29 16.2 1H41l-4.6 8H21L9.5 29zm13.1 0L23 12h11.7l-4.6 8h-3L22 29z"}]}],"Fluxform"]}],["$","h1",null,{"children":["404",["$","span",null,{"children":"."}]]}],["$","p",null,{"children":"페이지를 찾을 수 없습니다."}],["$","$L9",null,{"href":"/","children":"홈으로 돌아가기 ↗"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]}]]}],"p":false,"v":null},"c":"$Qa"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$10",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"5ENzbHlNz9_pB3KyOQeOf"}
-b:C
-14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
-19:I[5171,[],"IconMark"]
-11:null
-17:[["$","title","0",{"children":"Stillform — 공간 사진 아카이브 — Fluxform"}],["$","meta","1",{"name":"description","content":"빛과 재료, 구조의 관계를 관찰하는 여섯 장의 건축 사진 에세이."}],["$","meta","2",{"property":"og:title","content":"Stillform — 공간 사진 아카이브 — Fluxform"}],["$","meta","3",{"property":"og:description","content":"빛과 재료, 구조의 관계를 관찰하는 여섯 장의 건축 사진 에세이."}],["$","meta","4",{"property":"og:site_name","content":"Fluxform"}],["$","meta","5",{"property":"og:locale","content":"ko_KR"}],["$","meta","6",{"property":"og:image","content":"https://kku98057.github.io/my/fluxform.jpg"}],["$","meta","7",{"property":"og:image:width","content":"1200"}],["$","meta","8",{"property":"og:image:height","content":"630"}],["$","meta","9",{"property":"og:image:alt","content":"Fluxform — Digital Alchemy"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"Stillform — 공간 사진 아카이브 — Fluxform"}],["$","meta","12",{"name":"twitter:description","content":"빛과 재료, 구조의 관계를 관찰하는 여섯 장의 건축 사진 에세이."}],["$","meta","13",{"name":"twitter:image","content":"https://kku98057.github.io/my/fluxform.jpg"}],["$","meta","14",{"name":"twitter:image:alt","content":"Fluxform — Digital Alchemy"}],["$","meta","15",{"name":"twitter:image:width","content":"1200"}],["$","meta","16",{"name":"twitter:image:height","content":"630"}],["$","link","17",{"rel":"icon","href":"/my/icon.svg?20822880da4e28f9","type":"image/svg+xml","sizes":"any"}],["$","$L19","18",{}]]
+f:X
+10:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","$L12",null,{}],[["$","link","0",{"rel":"stylesheet","href":"/my/_next/static/css/7ab91de0bee84c7f.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","$L13",null,{"children":["$","$14",null,{"name":"Next.MetadataOutlet","children":"$@15"}]}]]}],"p":false,"v":null}}]]
+e:[["children",{"s":"stillform","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$Lb",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$Lc",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$f"},"c":"$Q10"}]]
+0:{"P":null,"c":["","stillform",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/my/_next/static/css/6c92d7d585d09720.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/my/_next/static/css/b36e84e2eb964cf9.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","2",{"rel":"stylesheet","href":"/my/_next/static/css/a1857e5cb6f7f549.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"ko","children":["$","body",null,{"children":["$","$L7",null,{"children":["$","$La",null,{"children":["$","$Lb",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$Lc",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","main",null,{"className":"lost","children":[["$","$Ld",null,{"className":"brand","href":"/","aria-label":"Fluxform 홈","children":[["$","svg",null,{"viewBox":"0 0 41 30","fill":"currentColor","aria-hidden":"true","children":["$","path",null,{"d":"M0 29 16.2 1H41l-4.6 8H21L9.5 29zm13.1 0L23 12h11.7l-4.6 8h-3L22 29z"}]}],"Fluxform"]}],["$","h1",null,{"children":["404",["$","span",null,{"children":"."}]]}],["$","p",null,{"children":"페이지를 찾을 수 없습니다."}],["$","$Ld",null,{"href":"/","children":"홈으로 돌아가기 ↗"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]}]}]]}],"p":false,"v":null},"c":"$Qe"},"h":{"r":["$","$1","h",{"children":[null,["$","$L17",null,{"children":"$L18"}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$14",null,{"name":"Next.Metadata","children":"$L1b"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1c",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"GAB9RW6FR7Yt72j-N5RvN"}
+f:C
+18:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+1d:I[5171,[],"IconMark"]
+15:null
+1b:[["$","title","0",{"children":"Stillform — 공간 사진 아카이브 — Fluxform"}],["$","meta","1",{"name":"description","content":"빛과 재료, 구조의 관계를 관찰하는 여섯 장의 건축 사진 에세이."}],["$","meta","2",{"property":"og:title","content":"Stillform — 공간 사진 아카이브 — Fluxform"}],["$","meta","3",{"property":"og:description","content":"빛과 재료, 구조의 관계를 관찰하는 여섯 장의 건축 사진 에세이."}],["$","meta","4",{"property":"og:site_name","content":"Fluxform"}],["$","meta","5",{"property":"og:locale","content":"ko_KR"}],["$","meta","6",{"property":"og:image","content":"https://kku98057.github.io/my/fluxform.jpg"}],["$","meta","7",{"property":"og:image:width","content":"1200"}],["$","meta","8",{"property":"og:image:height","content":"630"}],["$","meta","9",{"property":"og:image:alt","content":"Fluxform — Digital Alchemy"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"Stillform — 공간 사진 아카이브 — Fluxform"}],["$","meta","12",{"name":"twitter:description","content":"빛과 재료, 구조의 관계를 관찰하는 여섯 장의 건축 사진 에세이."}],["$","meta","13",{"name":"twitter:image","content":"https://kku98057.github.io/my/fluxform.jpg"}],["$","meta","14",{"name":"twitter:image:alt","content":"Fluxform — Digital Alchemy"}],["$","meta","15",{"name":"twitter:image:width","content":"1200"}],["$","meta","16",{"name":"twitter:image:height","content":"630"}],["$","link","17",{"rel":"icon","href":"/my/icon.svg?20822880da4e28f9","type":"image/svg+xml","sizes":"any"}],["$","$L1d","18",{}]]
